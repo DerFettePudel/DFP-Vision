@@ -25,7 +25,7 @@ void QmlPlayerBridge::setVirtualCameraEnabled(bool enabled){
         const bool before=virtualCameraEnabled();
         const auto previousError=impl_->virtualCameraState.value("error").toString();
         if(impl_->engine.setVirtualCamera(enabled,uint32_t(virtualCameraFps()),error)){
-            if(enabled&&!before)emit notice(tr("虚拟摄像机已启用，在直播软件中选择 Veyra Virtual Camera"),false);
+            if(enabled&&!before)emit notice(tr("虚拟摄像机已启用，在直播软件中选择 DFP Vision Virtual Camera"),false);
             pollVirtualCamera();
         }else{
             pollVirtualCamera();
@@ -48,7 +48,7 @@ void QmlPlayerBridge::uninstallVirtualCamera(){
             if(previousError==translated||impl_->virtualCameraState.value("setupError").toString()!=translated)
                 emit notice(translated,true);
         }else{
-            if(!impl_->engine.virtualCameraSnapshot().installing)emit notice(tr("已卸载当前用户的 Veyra 虚拟摄像机"),false);
+            if(!impl_->engine.virtualCameraSnapshot().installing)emit notice(tr("已卸载当前用户的 DFP Vision 虚拟摄像机"),false);
             pollVirtualCamera();
         }
     });

@@ -49,9 +49,9 @@ bool AmdOpticalFlow::dispatch(ID3D12GraphicsCommandList* list,ID3D12Resource* co
         log::error("amd-of","dispatch input extent/format/device mismatch");return false;
     }
     FfxOpticalflowDispatchDescription d{};d.commandList=ffxGetCommandListDX12(list);
-    d.color=ffxGetResourceDX12(color,ffxGetResourceDescriptionDX12(color),L"Veyra OF color",FFX_RESOURCE_STATE_COMMON);
-    d.opticalFlowVector=ffxGetResourceDX12(p.flow.Get(),ffxGetResourceDescriptionDX12(p.flow.Get()),L"Veyra OF vectors",FFX_RESOURCE_STATE_COMMON);
-    d.opticalFlowSCD=ffxGetResourceDX12(p.scd.Get(),ffxGetResourceDescriptionDX12(p.scd.Get()),L"Veyra OF cut",FFX_RESOURCE_STATE_COMMON);
+    d.color=ffxGetResourceDX12(color,ffxGetResourceDescriptionDX12(color),L"DFP Vision OF color",FFX_RESOURCE_STATE_COMMON);
+    d.opticalFlowVector=ffxGetResourceDX12(p.flow.Get(),ffxGetResourceDescriptionDX12(p.flow.Get()),L"DFP Vision OF vectors",FFX_RESOURCE_STATE_COMMON);
+    d.opticalFlowSCD=ffxGetResourceDX12(p.scd.Get(),ffxGetResourceDescriptionDX12(p.scd.Get()),L"DFP Vision OF cut",FFX_RESOURCE_STATE_COMMON);
     d.reset=reset;d.backbufferTransferFunction=0;d.minMaxLuminance={0,1};
     const auto result=ffxOpticalflowContextDispatch(&p.context,&d);
     if(result==FFX_OK)p.framesSinceReset=reset?1:std::min(p.framesSinceReset+1,7u);

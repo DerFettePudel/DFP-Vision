@@ -245,8 +245,8 @@ int reopenAfterUpdate(const fs::path& root, const fs::path& updates, const QStri
         Sleep(25);
     } while (GetTickCount64() < deadline);
     writeSmallFile(updates / L"result.txt", "restart-failed\n");
-    MessageBoxW(nullptr, L"Veyra 未能自动重启，请再次打开 Veyra。\nVeyra could not restart. Please open Veyra again.",
-                L"Veyra", MB_OK | MB_ICONWARNING);
+    MessageBoxW(nullptr, L"DFP Vision 未能自动重启，请再次打开 DFP Vision。\nDFPVision could not restart. Please open DFP Vision again.",
+                L"DFP Vision", MB_OK | MB_ICONWARNING);
     return 1;
 }
 } // namespace

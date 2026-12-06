@@ -337,7 +337,7 @@ bool Rdna3NrBackend::finishPreparation(){
     try{s.monitor=std::jthread([&s]{s.watch();});}
     catch(...){return s.fail("RDNA3 worker monitor could not start");}
     s.opened=true;
-    log::info("amd-nr-rdna3",std::format("{}worker ready pid={} model={} internal={}x{} same-frame GPU interop; Veyra owns history",
+    log::info("amd-nr-rdna3",std::format("{}worker ready pid={} model={} internal={}x{} same-frame GPU interop; DFP Vision owns history",
         s.contractTest?"CONTRACT TEST (not inference) ":"",GetProcessId(s.process),s.smallModel?"Small":"Original",s.w,s.h));
     return true;
 }

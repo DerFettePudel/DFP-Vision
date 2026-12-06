@@ -455,7 +455,7 @@ bool D3D12DeviceContext::initialize(const DeviceContextDesc& desc, Status& statu
         veyra::log::error("gfx", std::format("CreateCommandQueue failed hr={}", veyra::hresultString(result)));
         return false;
     }
-    queue_->SetName(L"Veyra direct queue");   // DRED names the queue a hang happened on
+    queue_->SetName(L"DFP Vision direct queue");   // DRED names the queue a hang happened on
 
     // 6. Fence + event.
     result = device_->CreateFence(0, D3D12_FENCE_FLAG_NONE, IID_PPV_ARGS(&fence_));

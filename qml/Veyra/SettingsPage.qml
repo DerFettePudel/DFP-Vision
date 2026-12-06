@@ -435,7 +435,7 @@ VPage {
                             }
                         }
                         VRow {
-                            label: qsTr("登录 Windows 时启动 Veyra")
+                            label: qsTr("登录 Windows 时启动 DFP Vision")
                             hint: qsTr("为当前 Windows 账户添加启动项，是否运行也受 Windows 启动应用设置控制")
                             VSwitch {
                                 objectName: "set-launch-at-login"
@@ -797,7 +797,7 @@ VPage {
                         }
                         VRow {
                             label: qsTr("虚拟摄像机")
-                            hint: qsTr("在直播软件的视频采集设备中选择 Veyra Virtual Camera；输出处理后的完整画面，不需要全屏")
+                            hint: qsTr("在直播软件的视频采集设备中选择 DFP Vision Virtual Camera；输出处理后的完整画面，不需要全屏")
                             VSwitch {
                                 objectName: "set-virtual-camera-toggle"
                                 checked: veyra.virtualCameraEnabled
@@ -1280,8 +1280,8 @@ VPage {
                                   ? qsTr("不做直播适配；GPU 优先级为“实时”时，OBS 合成和编码可能掉帧")
                                   : veyra.obsCompatActive
                                     ? (veyra.softwareUiActive
-                                        ? qsTr("生效中：GPU 优先级最高用“高”，界面软件绘制。OBS 可用游戏采集或 Veyra 虚拟摄像机；窗口采集选 Windows 图形捕获，会带上菜单和提示。")
-                                        : qsTr("GPU 优先级最高用“高”。重启 Veyra 后界面将使用软件绘制。"))
+                                        ? qsTr("生效中：GPU 优先级最高用“高”，界面软件绘制。OBS 可用游戏采集或 DFP Vision 虚拟摄像机；窗口采集选 Windows 图形捕获，会带上菜单和提示。")
+                                        : qsTr("GPU 优先级最高用“高”。重启 DFP Vision 后界面将使用软件绘制。"))
                                     : mode === "auto"
                                       ? qsTr("检测到 OBS 运行时自动生效：GPU 优先级最高用“高”，界面软件绘制")
                                       : qsTr("始终生效：GPU 优先级最高用“高”，界面软件绘制")
@@ -1300,7 +1300,7 @@ VPage {
                             }
                         }
                         DialogNote {
-                            text: qsTr("直播建议开启 Veyra 虚拟摄像机，在 OBS 中添加「视频采集设备」，选择 Veyra Virtual Camera。")
+                            text: qsTr("直播建议开启 DFP Vision 虚拟摄像机，在 OBS 中添加「视频采集设备」，选择 DFP Vision Virtual Camera。")
                         }
                         VRow {
                             // RivaTuner (MSI Afterburner's OSD), NVIDIA's in-game overlay and GamePP: see
@@ -1321,7 +1321,7 @@ VPage {
                                       ? qsTr("监控兼容绘制已启用：OSD 只显示在视频上；部分阴影与模糊简化")
                                       : automatic
                                         ? qsTr("启动时检测到小飞机（RTSS）、NVIDIA 信息浮窗或游戏加加就改用软件绘制界面，它们只显示在视频上")
-                                        : qsTr("界面始终用显卡绘制；小飞机 OSD 不在 Veyra 里显示；开着 NVIDIA 信息浮窗或游戏加加时可能卡死")
+                                        : qsTr("界面始终用显卡绘制；小飞机 OSD 不在 DFP Vision 里显示；开着 NVIDIA 信息浮窗或游戏加加时可能卡死")
                             VSeg {
                                 objectName: "set-overlay-compat"
                                 options: [{ id: "auto", label: qsTr("自动") }, { id: "off", label: qsTr("关闭") }]
@@ -1358,8 +1358,8 @@ VPage {
                             visible: fsr4Cap.win10Eligible === true
                             label: qsTr("Windows 10 FSR 4 ML 补帧解锁（实验）")
                             hint: agilityPresent
-                                  ? qsTr("已检测到 agility\\D3D12Core.dll（Shader Model 6.6）。开启并重启 Veyra 后，可在 Windows 10 + RX 9000 上尝试启用 FSR 4 ML 补帧；默认关闭。")
-                                  : qsTr("未检测到 agility\\D3D12Core.dll（DirectX 12 Agility SDK）。请先将微软签名的 D3D12Core.dll 放入程序目录的 agility 文件夹，再开启并重启 Veyra。")
+                                  ? qsTr("已检测到 agility\\D3D12Core.dll（Shader Model 6.6）。开启并重启 DFP Vision 后，可在 Windows 10 + RX 9000 上尝试启用 FSR 4 ML 补帧；默认关闭。")
+                                  : qsTr("未检测到 agility\\D3D12Core.dll（DirectX 12 Agility SDK）。请先将微软签名的 D3D12Core.dll 放入程序目录的 agility 文件夹，再开启并重启 DFP Vision。")
                             VSwitch {
                                 objectName: "set-fsr4-win10-unlock-switch"
                                 checked: veyra.preferences.fsr4Win10Unlock === true
@@ -1736,7 +1736,7 @@ VPage {
                         }
                         ColumnLayout {
                             spacing: 4
-                            VH1 { text: "Veyra" }
+                            VH1 { text: "DFP Vision" }
                             Text {
                                 text: qsTr("版本 ") + veyra.version
                                 color: Theme.t2

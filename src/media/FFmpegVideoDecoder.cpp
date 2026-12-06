@@ -220,7 +220,7 @@ bool FFmpegVideoDecoder::openD3D12VA(const AVCodecParameters* codecParameters,
     stats_ = DecoderStats{};
     hwAccelActive_ = true;
     gpuQueueWaitCount_ = 0;
-    log::info("media", std::format("decoder: d3d12va decoder opened codec={} {}x{} lowLatency={} (shared Veyra device)",
+    log::info("media", std::format("decoder: d3d12va decoder opened codec={} {}x{} lowLatency={} (shared DFP Vision device)",
         codec->name, context_->width, context_->height, lowLatency));
     return true;
 }

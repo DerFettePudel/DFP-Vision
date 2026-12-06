@@ -66,14 +66,14 @@ QUrl releaseApiUrl(DownloadRoute route) {
     // GHFast only serves Release assets. Use the GitHub API on this route.
     if (route == DownloadRoute::GhFast) route = DownloadRoute::GitHub;
 #ifdef VEYRA_UPDATE_TEST_PORT
-    return routedUrl(origin() + QStringLiteral("/repos/Likely7/Veyra-NRVideo/releases/latest"), route);
+    return routedUrl(origin() + QStringLiteral("/repos/DerFettePudel/DFP-Vision/releases/latest"), route);
 #else
-    return routedUrl(QStringLiteral("https://api.github.com/repos/Likely7/Veyra-NRVideo/releases/latest"), route);
+    return routedUrl(QStringLiteral("https://api.github.com/repos/DerFettePudel/DFP-Vision/releases/latest"), route);
 #endif
 }
 
 QUrl assetUrl(const QString& version, const QString& asset, DownloadRoute route) {
-    return routedUrl(origin() + QStringLiteral("/Likely7/Veyra-NRVideo/releases/download/v")
+    return routedUrl(origin() + QStringLiteral("/DerFettePudel/DFP-Vision/releases/download/v")
         + version + u'/' + asset, route);
 }
 
@@ -90,7 +90,7 @@ bool allowedRedirect(const QUrl& url) {
 }
 
 QString packageAssetName(const QString& version, const QString& flavor) {
-    return QStringLiteral("Veyra-%1-%2-win64-portable.zip").arg(version, flavor);
+    return QStringLiteral("DFPVision-%1-%2-win64-portable.zip").arg(version, flavor);
 }
 
 std::optional<UpdatePackage> readUpdateManifest(
@@ -110,7 +110,7 @@ std::optional<UpdatePackage> readUpdateManifest(
     const auto to = parseVersion(version.toStdString());
     if (!from || !to || *to <= *from || (!selectedVersion.isEmpty() && version != selectedVersion)
         || object.value(QStringLiteral("schema")).toInt() != 1
-        || object.value(QStringLiteral("product")).toString() != QStringLiteral("Veyra-portable")
+        || object.value(QStringLiteral("product")).toString() != QStringLiteral("DFPVision-portable")
         || object.value(QStringLiteral("arch")).toString() != QStringLiteral("windows-x64")
         || object.value(QStringLiteral("channel")).toString() != QStringLiteral("stable")) return {};
 

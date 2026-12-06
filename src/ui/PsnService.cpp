@@ -268,7 +268,7 @@ bool PsnService::saveAccount() {
                   {"account",account_.id},{"expiry",QString::number(account_.expiry)}};
     auto bytes=QJsonDocument(o).toJson(QJsonDocument::Compact);ProtectedBlob encrypted;
     DATA_BLOB input{DWORD(bytes.size()),reinterpret_cast<BYTE*>(bytes.data())};
-    const bool protectedOk=CryptProtectData(&input,L"Veyra PSN login",nullptr,nullptr,nullptr,CRYPTPROTECT_UI_FORBIDDEN,&encrypted.value)!=FALSE;
+    const bool protectedOk=CryptProtectData(&input,L"DFP Vision PSN login",nullptr,nullptr,nullptr,CRYPTPROTECT_UI_FORBIDDEN,&encrypted.value)!=FALSE;
     wipe(bytes);if(!protectedOk)return false;
     if(!QDir().mkpath(pathString(directory_)))return false;
     QSaveFile file(pathString(directory_/L"psn-account.dat"));file.setDirectWriteFallback(false);

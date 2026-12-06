@@ -147,7 +147,7 @@ QVariantList QmlPlayerBridge::readComponentList() const {
 
 void QmlPlayerBridge::openProjectPage() {
     // 关于 → 交流群: the group QR codes are kept current in the project README.
-    if (!QDesktopServices::openUrl(QUrl(QStringLiteral("https://github.com/Likely7/Veyra-NRVideo#readme"))))
+    if (!QDesktopServices::openUrl(QUrl(QStringLiteral("https://github.com/DerFettePudel/DFP-Vision#readme"))))
         emit notice(tr("无法打开浏览器"), true);
 }
 
@@ -176,7 +176,7 @@ void QmlPlayerBridge::setLaunchAtLogin(bool enabled) {
     const auto status = login_startup::setEnabled(HKEY_CURRENT_USER, loginStartupExecutable(), enabled);
     veyra::log::info("ui-startup", std::format("launch at login={} status={}", enabled, status));
     if (status == ERROR_ALREADY_EXISTS)
-        emit notice(tr("Veyra 启动项已指向其他位置。请先移除原来的启动项。"), true);
+        emit notice(tr("DFP Vision 启动项已指向其他位置。请先移除原来的启动项。"), true);
     else if (status != ERROR_SUCCESS)
         emit notice(tr("没能更改 Windows 启动项（错误 %1）").arg(status), true);
     emit launchAtLoginChanged();
@@ -895,11 +895,11 @@ void QmlPlayerBridge::updateLiveCompanionCompat() {
 int QmlPlayerBridge::uiScaleActive() const { return qApp ? qApp->property("veyraUiScale").toInt() : 0; }
 void QmlPlayerBridge::openFeedbackPage() {
     copyDiagnostics();
-    QDesktopServices::openUrl(QUrl(QStringLiteral("https://github.com/Likely7/Veyra-NRVideo/issues")));
+    QDesktopServices::openUrl(QUrl(QStringLiteral("https://github.com/DerFettePudel/DFP-Vision/issues")));
     emit notice(tr("诊断信息已复制，可直接粘贴到反馈里"), false);
 }
 void QmlPlayerBridge::openReleasesPage() {
-    QDesktopServices::openUrl(QUrl(QStringLiteral("https://github.com/Likely7/Veyra-NRVideo/releases")));
+    QDesktopServices::openUrl(QUrl(QStringLiteral("https://github.com/DerFettePudel/DFP-Vision/releases")));
 }
 bool QmlPlayerBridge::openSponsorLink(const QString& id) {
     // The author's pages as the author gave them (2026-10-19); the page shows buttons,
@@ -987,7 +987,7 @@ QString QmlPlayerBridge::screenshotDirectory() const {
     const QString chosen = impl_->prefString("screenshotDir");
     if (!chosen.isEmpty()) return chosen;
     const QString pictures = QStandardPaths::writableLocation(QStandardPaths::PicturesLocation);
-    return QDir(pictures.isEmpty() ? QDir::homePath() : pictures).filePath(QStringLiteral("Veyra"));
+    return QDir(pictures.isEmpty() ? QDir::homePath() : pictures).filePath(QStringLiteral("DFP Vision"));
 }
 QString QmlPlayerBridge::hdrScreenshotMode() const {
     const QString mode = impl_->prefString("hdrScreenshotMode");
@@ -1258,7 +1258,7 @@ QString QmlPlayerBridge::captureSignalText() const {
 
 void QmlPlayerBridge::importPresetDialog() {
     const QString path = QFileDialog::getOpenFileName(nullptr, tr("导入预设"), QString(),
-                                                      tr("Veyra 预设 (*.vpreset);;所有文件 (*)"));
+                                                      tr("DFP Vision 预设 (*.vpreset);;所有文件 (*)"));
     if (!path.isEmpty()) importPreset(path);
 }
 bool QmlPlayerBridge::importPreset(const QString& path) {
@@ -1276,7 +1276,7 @@ void QmlPlayerBridge::exportPresetDialog(int index) {
     if (index < 0 || size_t(index) >= entries.size()) return;
     const QString path = QFileDialog::getSaveFileName(nullptr, tr("导出预设"),
                                                       utf8Of(entries[size_t(index)].name) + QStringLiteral(".vpreset"),
-                                                      tr("Veyra 预设 (*.vpreset)"));
+                                                      tr("DFP Vision 预设 (*.vpreset)"));
     if (!path.isEmpty()) exportPreset(index, path);
 }
 bool QmlPlayerBridge::exportPreset(int index, const QString& path) {

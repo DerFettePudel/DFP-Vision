@@ -26,7 +26,7 @@ QString pathString(const std::filesystem::path& path) { return QString::fromStdW
 QNetworkReply* requestAsset(QNetworkAccessManager& network, const QUrl& url, int buffer, int idleMs,
                             QNetworkRequest::RedirectPolicy redirectPolicy = QNetworkRequest::UserVerifiedRedirectPolicy) {
     QNetworkRequest request(url);
-    request.setRawHeader("User-Agent", "Veyra-Portable-Update");
+    request.setRawHeader("User-Agent", "DFPVision-Portable-Update");
     request.setRawHeader("Accept-Encoding", "identity");
     request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, redirectPolicy);
     request.setMaximumRedirectsAllowed(maxAssetRedirects);
@@ -167,7 +167,7 @@ PortableUpdate::PortableUpdate(const QString& version, QObject* parent)
         DeleteFileW(status.c_str());
         if (!result.empty()) QTimer::singleShot(0, this, [this, result] {
             qInfo().noquote() << "[portable-update-result]" << QString::fromStdString(result).trimmed();
-            if (result == "installed\n") emit notice(tr("Veyra 已更新"), false);
+            if (result == "installed\n") emit notice(tr("DFP Vision 已更新"), false);
             else if (result == "windows-blocked\n") emit notice(tr("Windows 已阻止本次更新，请查看保护历史"), true);
             else emit notice(tr("更新未完成，已打开可用版本"), true);
         });
@@ -427,7 +427,7 @@ bool PortableUpdate::beginRestart(const QStringList& launcherArguments) {
         arguments->flags = (arguments->flags & ~CREATE_NEW_CONSOLE) | CREATE_NO_WINDOW;
     });
     if (!reopen.startDetached()) {
-        reportError(tr("无法重启 Veyra，请重试"));
+        reportError(tr("无法重启 DFP Vision，请重试"));
         return false;
     }
     restarting_ = true;

@@ -84,7 +84,7 @@ HttpsRequest xblPost(const char* host, const char* path, const json& body) {
 std::vector<uint8_t> protect(const std::string& plain) {
     DATA_BLOB in{DWORD(plain.size()), reinterpret_cast<BYTE*>(const_cast<char*>(plain.data()))};
     DATA_BLOB out{};
-    if (!CryptProtectData(&in, L"Veyra Xbox sign-in", nullptr, nullptr, nullptr, CRYPTPROTECT_UI_FORBIDDEN, &out)) return {};
+    if (!CryptProtectData(&in, L"DFP Vision Xbox sign-in", nullptr, nullptr, nullptr, CRYPTPROTECT_UI_FORBIDDEN, &out)) return {};
     std::vector<uint8_t> bytes(out.pbData, out.pbData + out.cbData);
     LocalFree(out.pbData);
     return bytes;
@@ -109,7 +109,7 @@ std::filesystem::path dataDirectory() {
     if (FAILED(SHGetKnownFolderPath(FOLDERID_LocalAppData, 0, nullptr, &raw))) throw std::runtime_error("Cannot resolve the user data directory");
     std::filesystem::path result(raw);
     CoTaskMemFree(raw);
-    return result / L"Veyra" / L"xbox";
+    return result / L"DFP Vision" / L"xbox";
 }
 
 std::optional<SavedTokens> loadTokens(const std::filesystem::path& file) {

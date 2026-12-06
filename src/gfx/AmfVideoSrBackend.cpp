@@ -113,7 +113,7 @@ bool AmfVideoSrBackend::initialize(ID3D12Device* device, ID3D12CommandQueue* que
             !dxOk("attach input fence", p.input[i]->SetPrivateDataInterface(AMFFenceGUID, p.inputFence[i].Get()))) return false;
         setResourceState(p.input[i].Get(), D3D12_RESOURCE_STATE_COMMON);
         setFenceValue(p.inputFence[i].Get(), 0);
-        p.input[i]->SetName(std::format(L"Veyra AMF VideoSR input {}", i).c_str());
+        p.input[i]->SetName(std::format(L"DFP Vision AMF VideoSR input {}", i).c_str());
     }
     p.next = 0; p.copied = -1;
     p.queue = queue;

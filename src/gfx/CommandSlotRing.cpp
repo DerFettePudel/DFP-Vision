@@ -91,7 +91,7 @@ bool CommandSlotRing::initialize(ID3D12Device* device,
             return false;
         }
         result = device_->CreateCommandList(0, commandType, slots_[i].allocator.Get(), nullptr, IID_PPV_ARGS(&slots_[i].list));
-        if (SUCCEEDED(result)) slots_[i].list->SetName(std::format(L"Veyra slot {}", i).c_str());
+        if (SUCCEEDED(result)) slots_[i].list->SetName(std::format(L"DFP Vision slot {}", i).c_str());
         if (FAILED(result)) {
             status = Status::DeviceFailure;
             veyra::log::error("gfx", std::format("slot-ring: CreateCommandList slot={} failed hr={}", i, veyra::hresultString(result)));
@@ -140,7 +140,7 @@ bool CommandSlotRing::rebindQueue(ID3D12CommandQueue* queue,Status& status){
         if(SUCCEEDED(hr))hr=device_->CreateCommandList(0,type,replacement[i].allocator.Get(),nullptr,IID_PPV_ARGS(&replacement[i].list));
         if(SUCCEEDED(hr))hr=replacement[i].list->Close();
         if(FAILED(hr)){status=Status::DeviceFailure;log::error("gfx",std::format("queue-rebind lists slot={} hr=0x{:X}",i,unsigned(hr)));return false;}
-        replacement[i].list->SetName(std::format(L"Veyra rebound slot {}",i).c_str());
+        replacement[i].list->SetName(std::format(L"DFP Vision rebound slot {}",i).c_str());
     }
     ComPtr<ID3D12QueryHeap> heap;ComPtr<ID3D12Resource> readback;
     D3D12_QUERY_HEAP_DESC query{};query.Type=D3D12_QUERY_HEAP_TYPE_TIMESTAMP;query.Count=slotCount_*2;

@@ -614,7 +614,7 @@ bool VfgBackend::initialize(gfx::D3D12DeviceContext& context,const std::wstring&
     shutdown();
 #ifdef VEYRA_HAVE_CUDA_DRIVER_HEADERS
     if(cudaProcessPoisoned()){
-        log::error("vfg","CUDA context poisoned in this process; restart Veyra before using VFG");
+        log::error("vfg","CUDA context poisoned in this process; restart DFP Vision before using VFG");
         return false;
     }
     // Guarantee leak-free teardown (including private CUDA context, patches,
@@ -1028,7 +1028,7 @@ void VfgBackend::shutdown(){
             (void)p.cuCtxDestroyFn(probeCtx);
         }else if(isPoisonCode(probeRes)){
             g_cudaProcessPoisoned.store(true,std::memory_order_relaxed);
-            log::error("vfg-cuda",std::format("CUDA process context poisoned after Ada Medium fault (probe cuCtxCreate_v2 result={}); restart Veyra to restore VFG",unsigned(probeRes)));
+            log::error("vfg-cuda",std::format("CUDA process context poisoned after Ada Medium fault (probe cuCtxCreate_v2 result={}); restart DFP Vision to restore VFG",unsigned(probeRes)));
         }
     }
     if(p.mediumEnvOwned){setVfgRuntimeEnv("FGX_LARGE_FLOW_RESOLUTION","");p.mediumEnvOwned=false;}

@@ -44,7 +44,7 @@ public:
 
     const fs::path& create() {
         const auto root = fs::temp_directory_path();
-        const auto prefix = L"VeyraAnalyze-" + std::to_wstring(GetCurrentProcessId())
+        const auto prefix = L"DFPVisionAnalyze-" + std::to_wstring(GetCurrentProcessId())
                           + L"-" + std::to_wstring(GetTickCount64()) + L"-";
         for (unsigned n = 0; n < 100; ++n) {
             const auto candidate = root / (prefix + std::to_wstring(n));
@@ -158,7 +158,7 @@ int wmain(int argc, wchar_t** argv) {
         }
         if (command == L"compare" && positional.size() == 2) {
             const fs::path a = fs::absolute(positional[0]), b = fs::absolute(positional[1]);
-            if (out.empty()) out = a.parent_path() / L"Veyra诊断对比";
+            if (out.empty()) out = a.parent_path() / L"DFP Vision诊断对比";
             fs::create_directories(out);
             ExtractionDirectory scratchA, scratchB;
             const fs::path fa = packageFolder(a, scratchA, error);

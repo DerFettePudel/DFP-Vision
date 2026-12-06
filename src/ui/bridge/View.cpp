@@ -592,7 +592,7 @@ void QmlPlayerBridge::autoResumeLastSource(bool allowCapture) {
     const auto last = lastSource();
     if(last.isEmpty())return;
     if (!allowCapture && last.value(QStringLiteral("kind")).toString() == QLatin1String("capture")) {
-        veyra::log::info("ui-startup", "automatic capture skipped while another Veyra holds the primary log");
+        veyra::log::info("ui-startup", "automatic capture skipped while another DFP Vision holds the primary log");
         return;
     }
     veyra::log::info("ui-startup","automatically resuming the last source");

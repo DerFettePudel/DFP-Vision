@@ -1,13 +1,13 @@
-name: Windows build (reproducible)
+name: DFP Vision Windows build
 
-# Builds veyra_qml_ui.exe and the virtual camera on a clean GitHub-hosted
+# DFP Vision (fork of Veyra, GPL-3.0). Builds veyra_qml_ui.exe and the virtual camera on a clean GitHub-hosted
 # runner. Every dependency is fetched from its upstream source at a pinned
 # commit (see scripts/ci/fetch-sdks.ps1); FFmpeg 9.0.2 is built from source by
 # vcpkg at this repository's builtin-baseline with scripts/ffmpeg/*.patch.
 # Outputs: a portable zip without proprietary runtime DLLs, SHA256SUMS and,
 # outside pull requests, a signed build-provenance attestation so users can
 # check that a download came from this workflow:
-#   gh attestation verify <zip> -R Likely7/Veyra-NRVideo
+#   gh attestation verify <zip> -R DerFettePudel/DFP-Vision
 
 on:
   workflow_dispatch:
@@ -19,6 +19,11 @@ on:
     paths:
       - '.github/workflows/windows-build.yml'
       - 'scripts/ci/**'
+      - 'apps/**'
+      - 'src/**'
+      - 'qml/**'
+      - 'i18n/**'
+      - 'CMakeLists.txt'
   pull_request:
     paths:
       - '.github/workflows/windows-build.yml'
@@ -41,7 +46,7 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 300
     permissions:
-      contents: read
+      contents: write   # DFP Vision: Release bei Versions-Tags anlegen
       id-token: write
       attestations: write
     defaults:
@@ -163,7 +168,7 @@ jobs:
 
       - name: Stage portable package
         run: |
-          $name = "Veyra-$($env:GITHUB_SHA.Substring(0, 10))-win64-ci-no-gpu-runtimes"
+          $ver = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME.TrimStart('v') } else { $env:GITHUB_SHA.Substring(0, 10) }; $name = "DFPVision-$ver-win64"
           $stage = "C:\out\$name"
           New-Item -ItemType Directory -Force $stage, "$stage\qml", "$stage\licenses" | Out-Null
           Copy-Item C:\b\veyra_qml_ui.exe $stage
@@ -205,12 +210,12 @@ jobs:
             }
           }
           Copy-Item "$env:VCToolsRedistDir\x64\Microsoft.VC143.CRT\*.dll" $stage
-          foreach ($f in 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'README.md', 'README_EN.md') { Copy-Item $f $stage }
+          foreach ($f in 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'README.md') { Copy-Item $f $stage }
           @'
-          Veyra Windows CI build for development testing.
-          The official release packages are on the project's GitHub Releases page.
-          DLSS, XeSS and other proprietary GPU runtimes, RIFE models, and optional audio packages are absent.
-          '@ | Set-Content -Encoding utf8 "$stage\CI-BUILD.txt"
+          DFP Vision - based on Veyra (https://github.com/Likely7/Veyra-NRVideo), GPL-3.0.
+          Source code: https://github.com/DerFettePudel/DFP-Vision
+          NVIDIA/Intel GPU runtimes are not included; DFP Vision downloads them from the official Veyra release.
+          '@ | Set-Content -Encoding utf8 "$stage\ABOUT-DFP-VISION.txt"
           Copy-Item licenses\* "$stage\licenses" -Recurse
           Copy-Item C:\v\installed\x64-windows\share\ffmpeg\copyright "$stage\licenses\FFMPEG-COPYRIGHT.txt"
           Copy-Item C:\v\installed\x64-windows\share\dav1d\copyright "$stage\licenses\DAV1D-COPYRIGHT.txt"
@@ -240,7 +245,7 @@ jobs:
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: veyra-windows-ci-no-gpu-runtimes
+          name: dfp-vision-windows
           path: |
             C:\out\*.zip
             C:\out\SHA256SUMS.txt
@@ -252,3 +257,10 @@ jobs:
           subject-path: |
             C:\out\*.zip
             ${{ env.STAGE }}\veyra_qml_ui.exe
+
+      - name: Publish GitHub release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create $env:GITHUB_REF_NAME C:\out\*.zip C:\out\SHA256SUMS.txt --repo $env:GITHUB_REPOSITORY --title "DFP Vision $($env:GITHUB_REF_NAME.TrimStart('v'))" --notes "DFP Vision $env:GITHUB_REF_NAME - basiert auf Veyra (GPL-3.0)."

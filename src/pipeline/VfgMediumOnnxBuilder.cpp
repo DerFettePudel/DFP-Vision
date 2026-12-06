@@ -440,7 +440,7 @@ struct MedOnnxBuilder {
 
         PbWriter model;
         model.writeInt64(1, 9);
-        model.writeString(2, "Veyra-VFG-Medium");
+        model.writeString(2, "DFPVision-VFG-Medium");
         model.writeMessage(7, graph);
         model.writeMessage(8, opset);
         if (includeMsDomain) {

@@ -11,7 +11,7 @@
 namespace veyra::portable {
 
 inline constexpr auto playerName = L"veyra_qml_ui.exe";
-inline constexpr auto launcherName = L"Veyra.exe";
+inline constexpr auto launcherName = L"DFPVision.exe";
 inline constexpr auto workerName = L"veyra_update_worker.exe";
 inline constexpr auto packageMarker = L"portable-package.txt";
 inline constexpr auto versionState = L"current-version.txt";

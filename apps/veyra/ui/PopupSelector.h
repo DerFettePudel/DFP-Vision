@@ -62,7 +62,7 @@ inline int popupSelector(HWND anchor,const std::vector<PopupOption>& options,int
     width=std::min({width,dip(anchor,520),int(work.right-work.left)-2*pad});int height=std::min(int(options.size()),8)*row+2*pad;height=std::min(height,int(work.bottom-work.top)-2*pad);
     int x=std::clamp(int(state.anchorRect.left),int(work.left)+pad,int(work.right)-width-pad);int y=above?int(state.anchorRect.top)-height-pad:int(state.anchorRect.bottom)+pad;
     if(y+height>work.bottom)y=int(state.anchorRect.top)-height-pad;if(y<work.top)y=int(state.anchorRect.bottom)+pad;y=std::clamp(y,int(work.top)+pad,int(work.bottom)-height-pad);
-    WNDCLASSW wc{};wc.lpfnWndProc=popup_detail::proc;wc.hInstance=GetModuleHandleW(nullptr);wc.lpszClassName=L"VeyraGlassSelector";wc.hCursor=LoadCursorW(nullptr,MAKEINTRESOURCEW(32512));RegisterClassW(&wc);
+    WNDCLASSW wc{};wc.lpfnWndProc=popup_detail::proc;wc.hInstance=GetModuleHandleW(nullptr);wc.lpszClassName=L"DFPVisionGlassSelector";wc.hCursor=LoadCursorW(nullptr,MAKEINTRESOURCEW(32512));RegisterClassW(&wc);
     ++popupDepth;HWND window=CreateWindowExW(WS_EX_TOOLWINDOW,wc.lpszClassName,title,WS_POPUP|WS_CLIPCHILDREN,x,y,width,height,owner,nullptr,wc.hInstance,&state);
     if(!window){--popupDepth;return -1;}activeSelector=window;SendMessageW(state.list,LB_SETCURSEL,selected>=0?selected:0,0);ShowWindow(window,SW_SHOW);SetFocus(state.list);veyra::log::info("ui-selector",std::format("open items={} selected={} width={} height={} acrylic=true",options.size(),selected,width,height));
     MSG msg{};while(!state.done&&IsWindow(window)){int result=GetMessageW(&msg,nullptr,0,0);if(result<=0){if(result==0)PostQuitMessage(int(msg.wParam));break;}TranslateMessage(&msg);DispatchMessageW(&msg);}

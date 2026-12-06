@@ -41,7 +41,7 @@ GpuKeepWarm::GpuKeepWarm(ID3D12Device* device, uint32_t vendorId) {
         }
     }
     if (!ok) { log::warn("keep-warm", "setup failed; rebuild runs without GPU keep-warm"); queue_.Reset(); return; }
-    queue_->SetName(L"Veyra keep-warm");
+    queue_->SetName(L"DFP Vision keep-warm");
     startedMs_ = nowMs();
     worker_ = std::thread([this] { run(); });
 }

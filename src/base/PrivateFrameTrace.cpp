@@ -78,7 +78,7 @@ private:
         bool published=false;
         try{published=write(endHost,early);}catch(...){}
         std::vector<FrameTraceEvent>{}.swap(events_);
-        if(!published)OutputDebugStringW(L"Veyra private frame trace: could not publish the CSV.\n");
+        if(!published)OutputDebugStringW(L"DFP Vision private frame trace: could not publish the CSV.\n");
     }
 
     bool write(int64_t endHost,bool early) const {
@@ -163,12 +163,12 @@ Recording* recording() noexcept {
             value.resize(length);
             std::filesystem::path path(value);
             if(!path.is_absolute()){
-                OutputDebugStringW(L"Veyra private frame trace: use an absolute output path.\n");
+                OutputDebugStringW(L"DFP Vision private frame trace: use an absolute output path.\n");
                 return {};
             }
             std::error_code error;
             if(std::filesystem::exists(path,error)||error){
-                OutputDebugStringW(L"Veyra private frame trace: output exists or is inaccessible.\n");
+                OutputDebugStringW(L"DFP Vision private frame trace: output exists or is inaccessible.\n");
                 return {};
             }
             wchar_t durationText[16]{};
@@ -183,7 +183,7 @@ Recording* recording() noexcept {
             }
             return std::make_unique<Recording>(std::move(path),duration);
         }catch(...){
-            OutputDebugStringW(L"Veyra private frame trace: initialization failed.\n");
+            OutputDebugStringW(L"DFP Vision private frame trace: initialization failed.\n");
             return {};
         }
     }();
@@ -394,7 +394,7 @@ private:
         // No replacement flag: an existing final file is never overwritten.
         ok=ok&&MoveFileExW(partial_.c_str(),path_.c_str(),MOVEFILE_WRITE_THROUGH);
         {std::lock_guard lock(mutex_);published_=ok;}
-        if(!ok)OutputDebugStringW(L"Veyra diagnostic trace: could not publish the CSV; the .partial file is kept.\n");
+        if(!ok)OutputDebugStringW(L"DFP Vision diagnostic trace: could not publish the CSV; the .partial file is kept.\n");
     }
 
     std::mutex controlMutex_;

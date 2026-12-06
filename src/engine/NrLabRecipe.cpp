@@ -270,7 +270,7 @@ NrLabRecipeResult decodeNrLabRecipe(std::string_view text, NrWeightModel model, 
         if (header != kHeader)
             return invalid("Unsupported Model Lab recipe version");
         if (legacySlot != 0)
-            return invalid("Select the current recipe to import Veyra Model Lab text");
+            return invalid("Select the current recipe to import DFP Vision Model Lab text");
         return decodePortable(portable, model, axes);
     }
     if (model != NrWeightModel::A)

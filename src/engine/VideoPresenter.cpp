@@ -36,7 +36,7 @@ bool VideoPresenter::ensureDoviTable(ID3D12Device* device){
     const HRESULT hr=device->CreateCommittedResource(&heap,D3D12_HEAP_FLAG_NONE,&desc,
         D3D12_RESOURCE_STATE_GENERIC_READ,nullptr,IID_PPV_ARGS(&doviTable_));
     if(FAILED(hr)){veyra::log::error("dovi-expand",std::format("expansion table buffer hr=0x{:X}",unsigned(hr)));return false;}
-    doviTable_->SetName(L"Veyra DV expansion table");
+    doviTable_->SetName(L"DFP Vision DV expansion table");
     void* mapped=nullptr;
     if(FAILED(doviTable_->Map(0,nullptr,&mapped))||!mapped){doviTable_.Reset();return false;}
     doviTableMapped_=static_cast<float*>(mapped);
@@ -83,7 +83,7 @@ bool createXeSSGuideTextures(gfx::D3D12DeviceContext& ctx,pipeline::EnhanceGraph
         auto& motion=opening.motionTextures[i];
         motion=pipeline::makeTexture(ctx.device(),width,height,DXGI_FORMAT_R16G16_FLOAT,true);
         if(!motion)return false;
-        motion->SetName(L"Veyra XeSS display motion");
+        motion->SetName(L"DFP Vision XeSS display motion");
         if(quarterResGuide)objectViews.stageSrv(graph.presentMotion(i),nullptr,opening.motion.heap.Get(),i*2);
         else pipeline::makeSrv(ctx.device(),graph.presentMotion(i),DXGI_FORMAT_R16G16_FLOAT,pipeline::cpuHandleOf(opening.motion,i*2));
         pipeline::makeUav(ctx.device(),motion.Get(),DXGI_FORMAT_R16G16_FLOAT,pipeline::cpuHandleOf(opening.motion,i*2+1));
@@ -91,7 +91,7 @@ bool createXeSSGuideTextures(gfx::D3D12DeviceContext& ctx,pipeline::EnhanceGraph
             auto& depth=opening.amdObjectDepthTextures[i];
             depth=pipeline::makeTexture(ctx.device(),width,height,DXGI_FORMAT_R32_FLOAT,true);
             if(!depth)return false;
-            depth->SetName(L"Veyra XeSS AMD plane depth");
+            depth->SetName(L"DFP Vision XeSS AMD plane depth");
             // Explicit SRV descriptions keep null descriptors valid in plain-blur (DEPTH_OBJ=0) mode.
             objectViews.stageSrv(graph.amdObjectMask(i),&maskSrv,opening.amdObjectDepth.heap.Get(),i*3);
             objectViews.stageSrv(graph.amdObjectConfidence(i),&confSrv,opening.amdObjectDepth.heap.Get(),i*3+1);
@@ -317,7 +317,7 @@ bool VideoPresenter::refresh(ID3D12Device* device){
                 veyra::log::warn("present-copy",std::format("composition allocation {}x{} format={} hr=0x{:X}; using direct presentation",desc.Width,desc.Height,unsigned(desc.Format),unsigned(hr)));
                 compositeTarget_.Reset();copyBeforePresent_=false;
             }else{
-                target->SetName(L"Veyra HDR final composition");compositeTarget_=std::move(target);
+                target->SetName(L"DFP Vision HDR final composition");compositeTarget_=std::move(target);
                 const auto allocation=device->GetResourceAllocationInfo(0,1,&desc);
                 veyra::log::info("present-copy",std::format("composition allocation {}x{} format={} bytes={} surfaces=1",desc.Width,desc.Height,unsigned(desc.Format),allocation.SizeInBytes));
             }

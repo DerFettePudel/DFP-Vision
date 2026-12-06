@@ -64,7 +64,7 @@ bool LmxxfNrBackend::open(const std::filesystem::path& directory, ID3D12Device* 
     const auto assetsReady = reinterpret_cast<uint32_t (*)(const wchar_t*)>(GetProcAddress(module_, "VeyraLmxxfModelAssetsReady"));
     const auto controlsCompatible = reinterpret_cast<uint32_t (*)()>(GetProcAddress(module_, "VeyraLmxxfControlsCompatible"));
     if (!modelMode || !assetsReady || !controlsCompatible || modelMode() != (performance ? 0u : 1u)) {
-        error_ = "AMD NR model module mismatch: install the complete Veyra lmxxf 0.44 runtime";
+        error_ = "AMD NR model module mismatch: install the complete DFP Vision lmxxf 0.44 runtime";
         log::error("amd-nr", error_); close(); return false;
     }
     const auto assets = directory / L"assets";
@@ -101,7 +101,7 @@ bool LmxxfNrBackend::open(const std::filesystem::path& directory, ID3D12Device* 
         return true;
     };
     const auto rejectEnvironment=[&] {
-        error_="Veyra AMD NR requires linear input and Veyra-owned history: set DLSS5_CODEC_SRGB, DLSS5_VIT_ADAPTIVE, DLSS5_TEMPORAL_MODE, DLSS5_FAST_HISTORY and DLSS5_TEMPORAL_HISTORY_EXPERIMENT to 0";
+        error_="DFP Vision AMD NR requires linear input and DFPVision-owned history: set DLSS5_CODEC_SRGB, DLSS5_VIT_ADAPTIVE, DLSS5_TEMPORAL_MODE, DLSS5_FAST_HISTORY and DLSS5_TEMPORAL_HISTORY_EXPERIMENT to 0";
         log::error("amd-nr",error_);close();return false;
     };
     const int temporalMode=stagedTemporalMode(assets);

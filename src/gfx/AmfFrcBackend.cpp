@@ -123,7 +123,7 @@ bool AmfFrcBackend::initialize(ID3D12Device* device, ID3D12CommandQueue* queue, 
             FAILED(device->CreateFence(0, D3D12_FENCE_FLAG_NONE, IID_PPV_ARGS(&p.inputFence[i])))) {
             log::error("amf-frc", "input texture/fence allocation failed"); shutdown(); return false;
         }
-        p.input[i]->SetName(std::format(L"Veyra AMF FRC input {}", i).c_str());
+        p.input[i]->SetName(std::format(L"DFP Vision AMF FRC input {}", i).c_str());
         const UINT state = D3D12_RESOURCE_STATE_COMMON;
         p.input[i]->SetPrivateData(AMFResourceStateGUID, sizeof(state), &state);
         setFenceValue(p.inputFence[i].Get(), 0);

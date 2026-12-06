@@ -39,7 +39,7 @@ std::optional<ProtectedNetworkAddress> ProtectedNetworkAddress::protect(std::wst
     DATA_BLOB input{static_cast<DWORD>(address.size() * sizeof(wchar_t)),
                     reinterpret_cast<BYTE*>(const_cast<wchar_t*>(address.data()))};
     ProtectedBlob protectedBytes;
-    if (!CryptProtectData(&input, L"Veyra network playback history", nullptr, nullptr, nullptr,
+    if (!CryptProtectData(&input, L"DFP Vision network playback history", nullptr, nullptr, nullptr,
                           CRYPTPROTECT_UI_FORBIDDEN, &protectedBytes.data)) return std::nullopt;
 
     constexpr DWORD format = CRYPT_STRING_BASE64 | CRYPT_STRING_NOCRLF;

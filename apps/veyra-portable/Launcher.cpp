@@ -55,15 +55,15 @@ struct FailureText {
 FailureText failureText(FailureKind kind) {
     using namespace launcherText;
     switch (kind) {
-    case FailureKind::Missing: return {L"missing", missing, L"Main program file not found. Repair Veyra with the official installer or check Protection history in Windows Security."};
-    case FailureKind::Reparse: return {L"reparse", redirected, L"The program path contains a link or cloud placeholder. Put Veyra in a regular local folder."};
-    case FailureKind::WrongType: return {L"wrong-type", wrongType, L"The program path has an unexpected file type. Repair Veyra with the official installer."};
+    case FailureKind::Missing: return {L"missing", missing, L"Main program file not found. Repair DFP Vision with the official installer or check Protection history in Windows Security."};
+    case FailureKind::Reparse: return {L"reparse", redirected, L"The program path contains a link or cloud placeholder. Put DFP Vision in a regular local folder."};
+    case FailureKind::WrongType: return {L"wrong-type", wrongType, L"The program path has an unexpected file type. Repair DFP Vision with the official installer."};
     case FailureKind::Inspect: return {L"inspect", inspect, L"Windows could not read the program path."};
     case FailureKind::Wait: return {L"wait", wait, L"Windows could not wait for the program to exit."};
     case FailureKind::ExitCode: return {L"exit-code", exitCode, L"Windows could not read the program's exit code."};
     case FailureKind::Loader: return {L"loader", start, L"Windows could not load the program."};
     case FailureKind::Crash: return {L"crash", L"主程序在启动阶段意外退出。", L"The main program exited unexpectedly during startup."};
-    case FailureKind::Lock: return {L"lock", lock, L"Windows could not acquire the installation lock. Check access to the Veyra folder."};
+    case FailureKind::Lock: return {L"lock", lock, L"Windows could not acquire the installation lock. Check access to the DFP Vision folder."};
     case FailureKind::Start: return {L"start", start, L"Windows could not start the program."};
     }
     return {L"start", start, L"Windows could not start the program."};
@@ -115,7 +115,7 @@ RunResult run(const fs::path& program, const std::vector<std::wstring>& args, bo
 }
 
 int showError(const wchar_t* message) {
-    MessageBoxW(nullptr, message, L"Veyra", MB_OK | MB_ICONERROR | MB_SETFOREGROUND | MB_TOPMOST);
+    MessageBoxW(nullptr, message, L"DFP Vision", MB_OK | MB_ICONERROR | MB_SETFOREGROUND | MB_TOPMOST);
     return 1;
 }
 
@@ -170,7 +170,7 @@ fs::path recordFailure(const fs::path& root, const fs::path& program, const Fail
     if (!length || length >= std::size(local)) return {};
     const fs::path localRoot(local);
     if (!localRoot.is_absolute() || !plainPath(localRoot, true)) return {};
-    const auto fallback = localRoot / L"Veyra";
+    const auto fallback = localRoot / L"DFP Vision";
     std::error_code error;
     fs::create_directory(fallback, error);
     if (error || !plainPath(fallback, true) || !writeSmallFile(fallback / name, data)) return {};
@@ -200,7 +200,7 @@ void showFailure(const fs::path& program, const Failure& failure, const fs::path
     case kInvalidImage:
     case kInvalidImageNotMz:
         advice = launcherText::damaged;
-        english = L"The file may be damaged or incompatible with this Windows system. Repair Veyra with the official installer.";
+        english = L"The file may be damaged or incompatible with this Windows system. Repair DFP Vision with the official installer.";
         break;
     case ERROR_VIRUS_INFECTED:
     case ERROR_VIRUS_DELETED:
@@ -209,7 +209,7 @@ void showFailure(const fs::path& program, const Failure& failure, const fs::path
         break;
     case kDllNotFound:
         advice = launcherText::dependency;
-        english = L"The program is missing runtime components. Repair Veyra with the official installer.";
+        english = L"The program is missing runtime components. Repair DFP Vision with the official installer.";
         break;
     }
     if (advice) message += L"\n\n" + std::wstring(advice) + L"\n" + english;
@@ -220,21 +220,21 @@ void showFailure(const fs::path& program, const Failure& failure, const fs::path
 }
 
 bool instanceNotice(instance::Notice notice, DWORD pid, const fs::path& dump) {
-    const auto identifier = L"Veyra (PID " + std::to_wstring(pid) + L")";
+    const auto identifier = L"DFP Vision (PID " + std::to_wstring(pid) + L")";
     std::wstring message;
     if (notice == instance::Notice::EndPending) {
         message = identifier
             + L" 仍未退出，Windows 可能还在等待设备操作结束。如果使用 USB 采集卡，请重新插拔后再打开；必要时请在任务管理器中检查并结束该进程，问题仍在时请重启电脑。\n\n"
             + identifier + L" has not exited. Windows may still be waiting for a device operation. "
-              L"If you use a USB capture card, reconnect it and open Veyra again; otherwise check and end this process in Task Manager, or restart Windows if the problem persists.";
+              L"If you use a USB capture card, reconnect it and open DFP Vision again; otherwise check and end this process in Task Manager, or restart Windows if the problem persists.";
     } else if (notice == instance::Notice::Hung) {
         message = identifier
-            + L" 未响应。请在任务管理器中检查并结束该进程，然后重新打开 Veyra。\n\n"
-            + identifier + L" is not responding. Check and end this process in Task Manager, then open Veyra again.";
+            + L" 未响应。请在任务管理器中检查并结束该进程，然后重新打开 DFP Vision。\n\n"
+            + identifier + L" is not responding. Check and end this process in Task Manager, then open DFP Vision again.";
     } else if (notice == instance::Notice::StartingOrClosing) {
-        message = L"Veyra 正在打开或退出。请稍候再试。\nVeyra is starting or closing. Wait a moment and try again.";
+        message = L"DFP Vision 正在打开或退出。请稍候再试。\nDFPVision is starting or closing. Wait a moment and try again.";
     } else {
-        message = L"Veyra 已经打开。请切换到原窗口继续使用。\nVeyra is already open. Switch to its window to continue.";
+        message = L"DFP Vision 已经打开。请切换到原窗口继续使用。\nDFPVision is already open. Switch to its window to continue.";
     }
     if (!dump.empty()) message += L"\n\n反馈时请附上以下转储文件。\nAttach this dump when reporting the issue.\n" + dump.wstring();
     showError(message.c_str());
@@ -316,7 +316,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
     // Clean up previous self-updated launcher backup if present.
     if (plainPath(root / oldLauncherName, false)) DeleteFileW((root / oldLauncherName).c_str());
     if (packageFlavor(root).empty() || !plainPath(root / versionState, false))
-        return showError(L"便携包文件不完整，请重新解压。\nExtract the complete Veyra portable ZIP.");
+        return showError(L"便携包文件不完整，请重新解压。\nExtract the complete DFP Vision portable ZIP.");
 
     int count = 0;
     auto* wide = CommandLineToArgvW(GetCommandLineW(), &count);
@@ -350,7 +350,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
         if (lockError == ERROR_SHARING_VIOLATION && instance::reportStalledOwnerFromStamp(profile, logs, instanceNotice)) return 0;
     }
     if (lockError == ERROR_SHARING_VIOLATION)
-        return showError(L"这份 Veyra 正在运行或更新。\nThis copy of Veyra is running or updating.");
+        return showError(L"这份 DFP Vision 正在运行或更新。\nThis copy of DFP Vision is running or updating.");
     if (lockError != ERROR_SUCCESS) {
         const auto active = activeVersionDirectory(root, installedVersions(root));
         const auto path = root / L".veyra-running.lock";
@@ -362,7 +362,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
     }
 
     auto state = installedVersions(root);
-    if (state.current.empty()) return showError(L"便携包版本记录损坏。\nInvalid Veyra version record.");
+    if (state.current.empty()) return showError(L"便携包版本记录损坏。\nInvalid DFP Vision version record.");
 
     auto rollback = [&] {
         // Option A rollback: swap rollback\ back into stable app\.

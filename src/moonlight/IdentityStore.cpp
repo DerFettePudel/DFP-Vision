@@ -56,7 +56,7 @@ std::filesystem::path dataDirectory() {
         throw std::runtime_error("Cannot resolve the user data directory");
     std::filesystem::path result(raw);
     CoTaskMemFree(raw);
-    return result / L"Veyra" / L"moonlight";
+    return result / L"DFP Vision" / L"moonlight";
 }
 
 std::optional<Identity> loadIdentity(const std::filesystem::path& file) {
@@ -87,7 +87,7 @@ bool saveIdentity(const std::filesystem::path& file, const Identity& identity) {
     put(plain.bytes, identity.keyPem);
     DATA_BLOB input{DWORD(plain.bytes.size()), plain.bytes.data()};
     Blob encrypted;
-    if (!CryptProtectData(&input, L"Veyra Moonlight identity", nullptr, nullptr, nullptr, CRYPTPROTECT_UI_FORBIDDEN, &encrypted.value)) return false;
+    if (!CryptProtectData(&input, L"DFP Vision Moonlight identity", nullptr, nullptr, nullptr, CRYPTPROTECT_UI_FORBIDDEN, &encrypted.value)) return false;
 
     std::error_code ec;
     std::filesystem::create_directories(file.parent_path(), ec);

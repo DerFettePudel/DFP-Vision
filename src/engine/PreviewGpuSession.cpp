@@ -17,7 +17,7 @@ bool PreviewGpuSession::initialize(unsigned slots){
         D3D12_COMMAND_QUEUE_DESC queueDesc{};queueDesc.Type=D3D12_COMMAND_LIST_TYPE_COMPUTE;
         const auto hr=context.device()->CreateCommandQueue(&queueDesc,IID_PPV_ARGS(&executionQueue));
         log::info("graph-queue",std::format("requested=COMPUTE createHr=0x{:X}",unsigned(hr)));
-        if(FAILED(hr))return false;executionQueue->SetName(L"Veyra experimental compute producer");
+        if(FAILED(hr))return false;executionQueue->SetName(L"DFP Vision experimental compute producer");
     }
     if(!ring.initialize(context.device(),executionQueue?executionQueue.Get():context.directQueue(),context.fence(),context.fenceEvent(),slots,status))return false;
     gfx::applyRequestedGpuPriority();return true;
@@ -59,7 +59,7 @@ bool PreviewGpuSession::configureQueue(const pipeline::EnhanceGraphDesc& desc,bo
             context.device()->CreateCommandQueue(&queueDesc,IID_PPV_ARGS(&candidate));
         log::info("graph-queue",std::format("requested=COMPUTE createHr=0x{:X} automatic={}",unsigned(hr),!GetEnvironmentVariableW(L"VEYRA_TEST_GRAPH_COMPUTE",nullptr,0)));
         if(FAILED(hr)){log::warn("graph-queue","COMPUTE unavailable; retaining DIRECT");return true;}
-        candidate->SetName(L"Veyra compute producer");
+        candidate->SetName(L"DFP Vision compute producer");
     }
     Status status=Status::Ok;
     if(!ring.rebindQueue(compute?candidate.Get():context.directQueue(),status)){

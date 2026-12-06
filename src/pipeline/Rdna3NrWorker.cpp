@@ -42,7 +42,7 @@ bool waitCpu(ID3D12Fence* fence,uint64_t value,DWORD timeout){
 void selectHipDevice(const std::filesystem::path& hipPath,uint64_t adapterLuid){
     char line[512]{};
     if(const auto outside=hip::outsideVisibility();!outside.empty()){
-        _snprintf_s(line,sizeof(line),_TRUNCATE,"HIP device visibility set outside Veyra (%ls); kept",outside.c_str());logLine(1,line);return;
+        _snprintf_s(line,sizeof(line),_TRUNCATE,"HIP device visibility set outside DFP Vision (%ls); kept",outside.c_str());logLine(1,line);return;
     }
     wchar_t self[MAX_PATH]{};
     const DWORD length=GetModuleFileNameW(nullptr,self,MAX_PATH);

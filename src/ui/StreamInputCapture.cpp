@@ -221,7 +221,7 @@ struct StreamInputCapture::ConsoleInputWorker {
         std::promise<bool> ready;
         auto started = ready.get_future();
         thread = std::thread([this, ready = std::move(ready)]() mutable {
-            constexpr wchar_t className[] = L"VeyraConsoleInput";
+            constexpr wchar_t className[] = L"DFPVisionConsoleInput";
             const auto instance = GetModuleHandleW(nullptr);
             const WNDCLASSW wc{.lpfnWndProc = dispatch, .hInstance = instance, .lpszClassName = className};
             if (!RegisterClassW(&wc) && GetLastError() != ERROR_CLASS_ALREADY_EXISTS) {
@@ -1055,7 +1055,7 @@ void StreamInputCapture::bind(int key, int modifiers) {
         return;
     }
     if (!Mapper::validBinding(encoded,mapper_.tuning().unlock!=0)) {
-        feedback_ = tr("此键用于系统或 Veyra 快捷键，请换一个键。");
+        feedback_ = tr("此键用于系统或 DFP Vision 快捷键，请换一个键。");
         emit mappingChanged();
         return;
     }

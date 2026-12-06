@@ -88,7 +88,7 @@ inline LRESULT CALLBACK proc(HWND h,UINT msg,WPARAM w,LPARAM l){
 }
 inline void showSubtitleSettings(HWND owner,SubtitleSettings settings,std::function<void(const SubtitleSettings&)> changed){
     if(subtitlePanel::window){ShowWindow(subtitlePanel::window,SW_SHOWNORMAL);SetForegroundWindow(subtitlePanel::window);return;}
-    WNDCLASSW wc{};wc.lpfnWndProc=subtitlePanel::proc;wc.hInstance=GetModuleHandleW(nullptr);wc.lpszClassName=L"VeyraSubtitleSettings";wc.hbrBackground=panelBrush();wc.hCursor=LoadCursorW(nullptr,IDC_ARROW);RegisterClassW(&wc);
+    WNDCLASSW wc{};wc.lpfnWndProc=subtitlePanel::proc;wc.hInstance=GetModuleHandleW(nullptr);wc.lpszClassName=L"DFPVisionSubtitleSettings";wc.hbrBackground=panelBrush();wc.hCursor=LoadCursorW(nullptr,IDC_ARROW);RegisterClassW(&wc);
     auto* state=new subtitlePanel::State;state->settings=settings;state->changed=std::move(changed);
     RECT r{0,0,dip(owner,314),dip(owner,322)};AdjustWindowRectExForDpi(&r,WS_CAPTION|WS_SYSMENU,FALSE,WS_EX_TOOLWINDOW,layoutDpi(owner));
     RECT p{};GetWindowRect(owner,&p);

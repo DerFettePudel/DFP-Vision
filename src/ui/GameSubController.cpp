@@ -222,7 +222,7 @@ struct GameSubController::Impl {
     }
 
     void setWaitingStatus() {
-        setStatus(active ? q.tr("正在等待 Veyra 音频…") : q.tr("播放或连接片源后开始匹配"));
+        setStatus(active ? q.tr("正在等待 DFP Vision 音频…") : q.tr("播放或连接片源后开始匹配"));
     }
 
     void setCaption(QString original, QString translation, QString id, qint64 untilUs, GameSubSource kind = GameSubSource::Unknown) {
@@ -369,7 +369,7 @@ struct GameSubController::Impl {
         if (renderer && now - lastPcmAtMs >= audioIdleMs) invalidateGap();
         if (now - lastPcmAtMs >= idleNoticeMs)
             setStatus(q.tr("当前片源没有可匹配的 PCM 音频"));
-        else if (renderer) setStatus(q.tr("正在匹配 Veyra 音频…"));
+        else if (renderer) setStatus(q.tr("正在匹配 DFP Vision 音频…"));
     }
 
     void readError() {
